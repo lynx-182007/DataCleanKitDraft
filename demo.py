@@ -1,6 +1,5 @@
-### `demo.py`
+﻿### `demo.py`
 
-```python
 """Demonstration script for datacleankitdraft."""
 
 from datacleankitdraft import (
@@ -47,3 +46,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

@@ -1,4 +1,4 @@
-from pathlib import Path
+﻿from pathlib import Path
 from setuptools import find_packages, setup
 
 readme_path = Path(__file__).parent / "README.md"
@@ -10,21 +10,9 @@ setup(
     description="An OOP Python library for structured data cleaning and validation.",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    author="Your Group Name",
-    author_email="your-group@example.com",
-    url="https://github.com/your-org/datacleankitdraft",
+    author="DataCleanKitDraft Team",
+    url="[https://github.com/lynx-182007/DataCleanKitDraft](https://github.com/lynx-182007/DataCleanKitDraft)",
     packages=find_packages(exclude=("tests",)),
     python_requires=">=3.9",
     install_requires=[],
-    extras_require={
-        "pandas": ["pandas>=1.5.0"],
-        "dev": ["pytest>=7.0.0", "build", "twine"],
-    },
-    classifiers=[
-        "Programming Language :: Python :: 3",
-        "License :: OSI Approved :: MIT License",
-        "Operating System :: OS Independent",
-        "Intended Audience :: Developers",
-        "Topic :: Software Development :: Libraries :: Python Modules",
-    ],
 )
