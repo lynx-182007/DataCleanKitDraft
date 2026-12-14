@@ -30,7 +30,6 @@ classDiagram
 direction LR
 
 class DataSet {
-    <<concrete class>>
     -_data
     +data
     +load_data(data)
@@ -40,7 +39,6 @@ class DataSet {
 }
 
 class CleaningPipeline {
-    <<concrete class>>
     -_dataset
     -_report
     -_steps
@@ -50,7 +48,7 @@ class CleaningPipeline {
 }
 
 class MissingValueHandler {
-    <<concrete class>>
+    -_operations
     +detect_missing(data)
     +fill_missing(data, value)
     +drop_missing(data)
@@ -58,34 +56,37 @@ class MissingValueHandler {
 }
 
 class TextNormalizer {
-    <<concrete class>>
     -_case_mode
+    +case_mode
     +trim_whitespace(text)
     +change_case(text)
     +normalize_text(text)
 }
 
 class DuplicateRemover {
-    <<concrete class>>
     -_subset
+    +subset
     +remove_duplicates(data)
 }
 
 class SchemaValidator {
-    <<concrete class>>
     +validate_columns(data, schema)
     +validate_types(data, schema)
 }
 
 class CleaningReport {
-    <<concrete class>>
     -_steps
     -_initial_rows
     -_final_rows
+    -_warnings
+    -_summary
+    +summary
     +record_step(step_name, details)
     +generate_report()
     +display_report()
 }
+
+%% CLASS RELATIONSHIPS
 
 CleaningPipeline --> DataSet : manages
 CleaningPipeline --> CleaningReport : uses
