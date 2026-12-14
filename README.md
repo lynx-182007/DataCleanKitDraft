@@ -63,6 +63,10 @@ class TextNormalizer {
     +normalize_text(text)
 }
 
+class PunctuationTextNormalizer {
+    +normalize_text(text)
+}
+
 class DuplicateRemover {
     -_subset
     +subset
@@ -86,6 +90,15 @@ class CleaningReport {
     +display_report()
 }
 
+class StepRecord {
+    -_step_name
+    -_details
+    -_order
+    +step_name
+    +details
+    +order
+}
+
 %% CLASS RELATIONSHIPS
 
 CleaningPipeline --> DataSet : manages
@@ -94,4 +107,7 @@ CleaningPipeline ..> MissingValueHandler : executes
 CleaningPipeline ..> TextNormalizer : executes
 CleaningPipeline ..> DuplicateRemover : executes
 CleaningPipeline ..> SchemaValidator : executes
+
+TextNormalizer <|-- PunctuationTextNormalizer : extends
+CleaningReport *-- StepRecord : contains
 ```
