@@ -80,7 +80,6 @@ class ICleaningReport {
 %% CONCRETE CLASSES
 
 class DataSet {
-    <<concrete class>>
     -_data
     +data
     +load_data(data)
@@ -90,7 +89,6 @@ class DataSet {
 }
 
 class MissingValueHandler {
-    <<concrete class>>
     -_operations
     +detect_missing(data)
     +fill_missing(data, value)
@@ -99,7 +97,6 @@ class MissingValueHandler {
 }
 
 class TextNormalizer {
-    <<concrete class>>
     -_case_mode
     +case_mode
     +trim_whitespace(text)
@@ -108,20 +105,17 @@ class TextNormalizer {
 }
 
 class DuplicateRemover {
-    <<concrete class>>
     -_subset
     +subset
     +remove_duplicates(data)
 }
 
 class SchemaValidator {
-    <<concrete class>>
     +validate_columns(data, schema)
     +validate_types(data, schema)
 }
 
 class CleaningPipeline {
-    <<concrete class>>
     -_dataset
     -_report
     -_steps
@@ -134,7 +128,6 @@ class CleaningPipeline {
 }
 
 class CleaningReport {
-    <<concrete class>>
     -_steps
     -_initial_rows
     -_final_rows
@@ -146,27 +139,17 @@ class CleaningReport {
     +display_report()
 }
 
-%% MODULE INFORMATION
+%% IMPLEMENTATION RELATIONSHIPS
 
-note for DataSet "Module: dataset.py"
-note for MissingValueHandler "Module: missing_values.py"
-note for TextNormalizer "Module: text_normalizer.py"
-note for DuplicateRemover "Module: duplicate_remover.py"
-note for SchemaValidator "Module: schema_validator.py"
-note for CleaningPipeline "Module: pipeline.py"
-note for CleaningReport "Module: report.py"
+IDataSet <|.. DataSet : implements
+IMissingValueHandler <|.. MissingValueHandler : implements
+ITextNormalizer <|.. TextNormalizer : implements
+IDuplicateRemover <|.. DuplicateRemover : implements
+ISchemaValidator <|.. SchemaValidator : implements
+ICleaningPipeline <|.. CleaningPipeline : implements
+ICleaningReport <|.. CleaningReport : implements
 
-%% INTERFACE IMPLEMENTATION
-
-IDataSet <|.. DataSet
-IMissingValueHandler <|.. MissingValueHandler
-ITextNormalizer <|.. TextNormalizer
-IDuplicateRemover <|.. DuplicateRemover
-ISchemaValidator <|.. SchemaValidator
-ICleaningPipeline <|.. CleaningPipeline
-ICleaningReport <|.. CleaningReport
-
-%% MAIN CLASS RELATIONSHIPS
+%% CLASS RELATIONSHIPS
 
 CleaningPipeline --> DataSet : manages
 CleaningPipeline --> CleaningReport : uses
