@@ -87,14 +87,6 @@ class CleaningReport {
     +display_report()
 }
 
-note for DataSet "Module: dataset.py"
-note for CleaningPipeline "Module: pipeline.py"
-note for MissingValueHandler "Module: missing_values.py"
-note for TextNormalizer "Module: text_normalizer.py"
-note for DuplicateRemover "Module: duplicate_remover.py"
-note for SchemaValidator "Module: schema_validator.py"
-note for CleaningReport "Module: report.py"
-
 CleaningPipeline --> DataSet : manages
 CleaningPipeline --> CleaningReport : uses
 CleaningPipeline ..> MissingValueHandler : executes
