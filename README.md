@@ -29,85 +29,9 @@ pip install datacleankitdraft
 classDiagram
 direction LR
 
-class DataSet {
-    -_data
+%% ABSTRACT INTERFACES
+
+class IDataSet {
+    <<interface>>
     +data
-    +load_data(data)
-    +get_data()
-    +get_records()
-    +update_data(data)
-}
-
-class CleaningPipeline {
-    -_dataset
-    -_report
-    -_steps
-    +add_step(step_item)
-    +clean_data()
-    +run_pipeline()
-}
-
-class MissingValueHandler {
-    -_operations
-    +detect_missing(data)
-    +fill_missing(data, value)
-    +drop_missing(data)
-    +get_missing_summary(data)
-}
-
-class TextNormalizer {
-    -_case_mode
-    +case_mode
-    +trim_whitespace(text)
-    +change_case(text)
-    +normalize_text(text)
-}
-
-class PunctuationTextNormalizer {
-    +normalize_text(text)
-}
-
-class DuplicateRemover {
-    -_subset
-    +subset
-    +remove_duplicates(data)
-}
-
-class SchemaValidator {
-    +validate_columns(data, schema)
-    +validate_types(data, schema)
-}
-
-class CleaningReport {
-    -_steps
-    -_initial_rows
-    -_final_rows
-    -_warnings
-    -_summary
-    +summary
-    +record_step(step_name, details)
-    +generate_report()
-    +display_report()
-}
-
-class StepRecord {
-    -_step_name
-    -_details
-    -_order
-    +step_name
-    +details
-    +order
-}
-
-%% CLASS RELATIONSHIPS
-
-CleaningPipeline --> DataSet : manages
-CleaningPipeline --> CleaningReport : uses
-CleaningPipeline ..> MissingValueHandler : executes
-CleaningPipeline ..> TextNormalizer : executes
-CleaningPipeline ..> DuplicateRemover : executes
-CleaningPipeline ..> SchemaValidator : executes
-
-TextNormalizer <|-- PunctuationTextNormalizer : extends
-CleaningReport *-- StepRecord : contains
-```
+    +
