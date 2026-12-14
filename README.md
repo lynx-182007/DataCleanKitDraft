@@ -29,58 +29,40 @@ pip install datacleankitdraft
 classDiagram
 direction TB
 
-%% INTERFACES
-
-class IDataSet {
-    <<interface>>
-}
-
-class IMissingValueHandler {
-    <<interface>>
-}
-
-class ITextNormalizer {
-    <<interface>>
-}
-
-class IDuplicateRemover {
-    <<interface>>
-}
-
-class ISchemaValidator {
-    <<interface>>
-}
-
-class ICleaningPipeline {
-    <<interface>>
-}
-
-class ICleaningReport {
-    <<interface>>
-}
-
-%% MAIN CLASSES
-
 class DataSet {
+    -_data
+    +data
     +load_data(data)
     +get_data()
     +get_records()
     +update_data(data)
 }
 
+class CleaningPipeline {
+    -_dataset
+    -_report
+    -_steps
+    +add_step(step_item)
+    +clean_data()
+    +run_pipeline()
+}
+
 class MissingValueHandler {
     +detect_missing(data)
     +fill_missing(data, value)
     +drop_missing(data)
+    +get_missing_summary(data)
 }
 
 class TextNormalizer {
+    -_case_mode
     +trim_whitespace(text)
     +change_case(text)
     +normalize_text(text)
 }
 
 class DuplicateRemover {
+    -_subset
     +remove_duplicates(data)
 }
 
@@ -89,29 +71,16 @@ class SchemaValidator {
     +validate_types(data, schema)
 }
 
-class CleaningPipeline {
-    +add_step(step_item)
-    +clean_data()
-    +run_pipeline()
-}
-
 class CleaningReport {
+    -_steps
+    -_initial_rows
+    -_final_rows
     +record_step(step_name, details)
     +generate_report()
     +display_report()
 }
 
-%% INTERFACE IMPLEMENTATION
-
-IDataSet <|.. DataSet : implements
-IMissingValueHandler <|.. MissingValueHandler : implements
-ITextNormalizer <|.. TextNormalizer : implements
-IDuplicateRemover <|.. DuplicateRemover : implements
-ISchemaValidator <|.. SchemaValidator : implements
-ICleaningPipeline <|.. CleaningPipeline : implements
-ICleaningReport <|.. CleaningReport : implements
-
-%% MAIN CLASS RELATIONSHIPS
+%% RELATIONSHIPS
 
 CleaningPipeline --> DataSet : manages
 CleaningPipeline --> CleaningReport : uses
