@@ -31,6 +31,18 @@ pip install datacleankitdraft
 classDiagram
 direction LR
 
+%% CUSTOM EXCEPTIONS
+
+class CleaningError {
+    <<exception>>
+}
+
+class DataValidationError {
+    <<exception>>
+}
+
+CleaningError <|-- DataValidationError : inherits
+
 %% ABSTRACT INTERFACES
 
 class IDataSet {
