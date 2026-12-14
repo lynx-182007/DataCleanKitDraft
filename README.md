@@ -33,5 +33,57 @@ direction LR
 
 class IDataSet {
     <<interface>>
+    +load_data(data)
+    +get_data()
+    +get_records()
+    +update_data(data)
+}
+
+class IMissingValueHandler {
+    <<interface>>
+    +fill_missing(data, value)
+    +drop_missing(data)
+}
+
+class ITextNormalizer {
+    <<interface>>
+    +trim_whitespace(text)
+    +change_case(text)
+    +normalize_text(text)
+}
+
+class IDuplicateRemover {
+    <<interface>>
+    +remove_duplicates(data)
+}
+
+class ISchemaValidator {
+    <<interface>>
+    +validate_columns(data, schema)
+    +validate_types(data, schema)
+}
+
+class ICleaningPipeline {
+    <<interface>>
+    +clean_data()
+    +run_pipeline()
+}
+
+class ICleaningReport {
+    <<interface>>
+    +generate_report()
+    +display_report()
+}
+
+%% MAIN CLASSES
+
+class DataSet {
+    -_data
     +data
-    +
+    +load_data(data)
+    +get_data()
+    +get_records()
+    +update_data(data)
+}
+
+class CleaningPipeline
