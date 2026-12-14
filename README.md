@@ -21,6 +21,8 @@ pip install datacleankitdraft
     'primaryTextColor': '#163A63',
     'primaryBorderColor': '#3674B5',
     'lineColor': '#3674B5',
+    'secondaryColor': '#EAF3FF',
+    'tertiaryColor': '#F4F8FF',
     'background': '#FFFFFF',
     'fontFamily': 'Arial'
   }
@@ -33,6 +35,7 @@ direction LR
 
 class IDataSet {
     <<interface>>
+    +data
     +load_data(data)
     +get_data()
     +get_records()
@@ -65,17 +68,19 @@ class ISchemaValidator {
 
 class ICleaningPipeline {
     <<interface>>
+    +dataset
     +clean_data()
     +run_pipeline()
 }
 
 class ICleaningReport {
     <<interface>>
+    +summary
     +generate_report()
     +display_report()
 }
 
-%% MAIN CLASSES
+%% MAIN CONCRETE CLASSES
 
 class DataSet {
     -_data
@@ -90,17 +95,21 @@ class CleaningPipeline {
     -_dataset
     -_report
     -_steps
+    +dataset
+    +report
+    +steps
     +add_step(step_item)
     +clean_data()
     +run_pipeline()
 }
 
 class MissingValueHandler {
-    -_operations
+    -__operations
     +detect_missing(data)
     +fill_missing(data, value)
     +drop_missing(data)
     +get_missing_summary(data)
+    +get_operations()
 }
 
 class TextNormalizer {
@@ -133,7 +142,12 @@ class CleaningReport {
     -_warnings
     -_summary
     +summary
+    +initial_rows
+    +final_rows
+    +step_records
+    +set_row_counts(initial_rows, final_rows)
     +record_step(step_name, details)
+    +add_warning(message)
     +generate_report()
     +display_report()
 }
@@ -163,14 +177,14 @@ ICleaningReport <|.. CleaningReport : implements
 
 TextNormalizer <|-- PunctuationTextNormalizer : extends
 
-%% MAIN CLASS RELATIONSHIPS
+%% PIPELINE RELATIONSHIPS
 
 CleaningPipeline --> DataSet : manages
 CleaningPipeline --> CleaningReport : uses
-CleaningPipeline ..> MissingValueHandler : executes
-CleaningPipeline ..> TextNormalizer : executes
-CleaningPipeline ..> DuplicateRemover : executes
-CleaningPipeline ..> SchemaValidator : executes
+CleaningPipeline ..> IMissingValueHandler : uses
+CleaningPipeline ..> ITextNormalizer : uses
+CleaningPipeline ..> IDuplicateRemover : uses
+CleaningPipeline ..> ISchemaValidator : uses
 
 %% COMPOSITION
 
