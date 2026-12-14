@@ -217,3 +217,185 @@ CleaningReport *-- StepRecord : contains
 | **`DuplicateRemover`** | Removes duplicate records across all columns or a selected subset. |
 | **`SchemaValidator`** | Validates columns and value types against a defined schema. |
 | **`CleaningPipeline` / `CleaningReport`** | Executes cleaning steps in order and summarizes the changes made. |
+
+## Usage
+
+DataCleanKit provides reusable classes for cleaning and preprocessing tabular data. Users can apply individual components or combine them using `CleaningPipeline` to perform multiple cleaning operations in sequence.
+
+### Importing the Library
+
+```python
+import pandas as pd
+
+from datacleankit import (
+    DataSet,
+    MissingValueHandler,
+    TextNormalizer,
+    PunctuationTextNormalizer,
+    DuplicateRemover,
+    SchemaValidator,
+    CleaningPipeline,
+    CleaningReport
+)
+```
+
+### Sample Dataset
+
+The following example uses a simple student dataset containing missing values and duplicate records.
+
+```python
+data = pd.DataFrame({
+    "name": ["  ANA ", "Ben", "  ANA "],
+    "city": ["Manila", None, "Manila"],
+    "age": [20, 21, 20]
+})
+
+print(data)
+```
+
+### 1. Working with DataSet
+
+The `DataSet` class stores the dataset and provides methods for accessing and updating records.
+
+```python
+# Initialize DataSet
+dataset = DataSet(data)
+
+# Access the dataset
+print(dataset.get_data())
+
+# Get records as a list of dictionaries
+print(dataset.get_records())
+```
+
+### 2. Handling Missing Values
+
+The `MissingValueHandler` class detects, fills, and removes missing values.
+
+```python
+# Initialize MissingValueHandler
+handler = MissingValueHandler()
+
+# Detect missing values
+print(handler.detect_missing(data.to_dict("records")))
+
+# Fill missing values
+cleaned_data = handler.fill_missing(
+    data.to_dict("records"),
+    {"city": "Unknown"}
+)
+
+# Display cleaned data
+print(cleaned_data)
+```
+
+### 3. Normalizing Text
+
+The `TextNormalizer` class trims whitespace and standardizes text formatting. The `PunctuationTextNormalizer` subclass also removes punctuation.
+
+```python
+# Standard text normalization
+normalizer = TextNormalizer("title")
+
+print(normalizer.normalize_text("  hello   WORLD "))
+
+# Punctuation normalization
+punctuation_normalizer = PunctuationTextNormalizer()
+
+print(punctuation_normalizer.normalize_text("Hello, World!!"))
+```
+
+### 4. Removing Duplicate Records
+
+The `DuplicateRemover` class removes duplicate records from a dataset. It can also use a selected subset of columns.
+
+```python
+# Initialize DuplicateRemover
+remover = DuplicateRemover()
+
+# Remove duplicate records
+unique_data = remover.remove_duplicates(
+    data.to_dict("records")
+)
+
+print(unique_data)
+```
+
+### 5. Validating the Data Schema
+
+The `SchemaValidator` class checks whether the dataset contains the required columns and whether their values match the expected data types.
+
+```python
+# Initialize SchemaValidator
+validator = SchemaValidator()
+
+# Define the expected schema
+schema = {
+    "name": str,
+    "city": str,
+    "age": int
+}
+
+# Validate columns and data types
+validator.validate_columns(
+    data.to_dict("records"), schema
+)
+
+validator.validate_types(
+    data.to_dict("records"), schema
+)
+```
+
+### 6. Using the CleaningPipeline
+
+The `CleaningPipeline` class combines different cleaning components and executes them in sequence. This allows users to perform multiple preprocessing operations through one workflow.
+
+```python
+# Initialize the pipeline
+pipeline = CleaningPipeline(DataSet(data))
+
+# Add cleaning steps
+pipeline.add_step((MissingValueHandler(), {"city": "Unknown"}))
+pipeline.add_step((TextNormalizer(), "normalize"))
+pipeline.add_step(DuplicateRemover())
+
+# Execute the cleaning process
+cleaned_data = pipeline.clean_data()
+
+print(cleaned_data)
+```
+
+### 7. Generating a Cleaning Report
+
+The `CleaningReport` class records and summarizes the cleaning operations performed by the pipeline.
+
+```python
+# Initialize a cleaning report
+report = CleaningReport()
+
+# Attach the report to the pipeline
+pipeline = CleaningPipeline(
+    DataSet(data),
+    report=report
+)
+
+# Add a cleaning step
+pipeline.add_step(DuplicateRemover())
+
+# Run the pipeline
+pipeline.run_pipeline()
+
+# Generate and display the report
+print(report.generate_report())
+report.display_report()
+```
+
+### Complete Demonstration
+
+To see the different components working together, run the demonstration script included in the project:
+
+```bash
+python examples/demo.py
+```
+
+This example demonstrates how DataCleanKit organizes data cleaning operations into a reusable workflow using object-oriented programming.
