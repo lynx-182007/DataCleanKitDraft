@@ -202,3 +202,13 @@ CleaningPipeline ..> ISchemaValidator : uses
 
 CleaningReport *-- StepRecord : contains
 ```
+## Features
+
+| Class / Component | Description |
+|---|---|
+| **`DataSet`** | Stores data (a pandas DataFrame or a list of dictionaries) and provides safe copies. |
+| **`MissingValueHandler`** | Detects, fills (using one value or per-column values), and drops missing values. |
+| **`TextNormalizer` / `PunctuationTextNormalizer`** | Trims whitespace, changes text case, and removes punctuation. |
+| **`DuplicateRemover`** | Removes duplicate records across all columns or a selected subset. |
+| **`SchemaValidator`** | Validates columns and value types against a defined schema. |
+| **`CleaningPipeline` / `CleaningReport`** | Executes cleaning steps in order and summarizes the changes made. |
