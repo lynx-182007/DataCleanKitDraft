@@ -27,9 +27,10 @@ pip install datacleankitdraft
 }}%%
 
 classDiagram
-direction TB
+direction LR
 
 class DataSet {
+    <<concrete class>>
     -_data
     +data
     +load_data(data)
@@ -39,6 +40,7 @@ class DataSet {
 }
 
 class CleaningPipeline {
+    <<concrete class>>
     -_dataset
     -_report
     -_steps
@@ -48,6 +50,7 @@ class CleaningPipeline {
 }
 
 class MissingValueHandler {
+    <<concrete class>>
     +detect_missing(data)
     +fill_missing(data, value)
     +drop_missing(data)
@@ -55,6 +58,7 @@ class MissingValueHandler {
 }
 
 class TextNormalizer {
+    <<concrete class>>
     -_case_mode
     +trim_whitespace(text)
     +change_case(text)
@@ -62,16 +66,19 @@ class TextNormalizer {
 }
 
 class DuplicateRemover {
+    <<concrete class>>
     -_subset
     +remove_duplicates(data)
 }
 
 class SchemaValidator {
+    <<concrete class>>
     +validate_columns(data, schema)
     +validate_types(data, schema)
 }
 
 class CleaningReport {
+    <<concrete class>>
     -_steps
     -_initial_rows
     -_final_rows
@@ -80,12 +87,18 @@ class CleaningReport {
     +display_report()
 }
 
-%% RELATIONSHIPS
+note for DataSet "Module: dataset.py"
+note for CleaningPipeline "Module: pipeline.py"
+note for MissingValueHandler "Module: missing_values.py"
+note for TextNormalizer "Module: text_normalizer.py"
+note for DuplicateRemover "Module: duplicate_remover.py"
+note for SchemaValidator "Module: schema_validator.py"
+note for CleaningReport "Module: report.py"
 
 CleaningPipeline --> DataSet : manages
 CleaningPipeline --> CleaningReport : uses
-CleaningPipeline ..> MissingValueHandler : uses
-CleaningPipeline ..> TextNormalizer : uses
-CleaningPipeline ..> DuplicateRemover : uses
-CleaningPipeline ..> SchemaValidator : uses
+CleaningPipeline ..> MissingValueHandler : executes
+CleaningPipeline ..> TextNormalizer : executes
+CleaningPipeline ..> DuplicateRemover : executes
+CleaningPipeline ..> SchemaValidator : executes
 ```
