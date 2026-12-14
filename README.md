@@ -13,6 +13,9 @@ pip install datacleankitdraft
 ```mermaid
 %%{init: {
   'theme': 'base',
+  'flowchart': {
+    'curve': 'linear'
+  },
   'themeVariables': {
     'primaryColor': '#DCEBFF',
     'primaryTextColor': '#163A63',
@@ -20,11 +23,14 @@ pip install datacleankitdraft
     'lineColor': '#3674B5',
     'background': '#FFFFFF',
     'fontFamily': 'Arial'
+  },
+  'class': {
+    'useMaxWidth': true
   }
 }}%%
 
 classDiagram
-direction TB
+direction LR
 
 class DataSet {
     -_data
@@ -33,6 +39,15 @@ class DataSet {
     +get_data()
     +get_records()
     +update_data(data)
+}
+
+class CleaningPipeline {
+    -_dataset
+    -_report
+    -_steps
+    +add_step(step_item)
+    +clean_data()
+    +run_pipeline()
 }
 
 class MissingValueHandler {
@@ -50,21 +65,13 @@ class TextNormalizer {
 }
 
 class DuplicateRemover {
+    -_subset
     +remove_duplicates(data)
 }
 
 class SchemaValidator {
     +validate_columns(data, schema)
     +validate_types(data, schema)
-}
-
-class CleaningPipeline {
-    -_dataset
-    -_report
-    -_steps
-    +add_step(step_item)
-    +clean_data()
-    +run_pipeline()
 }
 
 class CleaningReport {
