@@ -6,8 +6,10 @@ An Object-Oriented Python library for tabular data cleaning, text normalization,
 
 ```bash
 pip install datacleankitdraft
+```
 
 ## UML Class Diagram
+
 ```mermaid
 %%{init: {
   'theme': 'base',
@@ -28,10 +30,6 @@ pip install datacleankitdraft
 
 classDiagram
 direction TB
-
-%% =========================
-%% ABSTRACT INTERFACES
-%% =========================
 
 class IDataSet {
     <<interface>>
@@ -79,10 +77,6 @@ class ICleaningPipeline {
     +clean_data()
     +run_pipeline()
 }
-
-%% =========================
-%% CONCRETE CLASSES
-%% =========================
 
 class DataSet {
     -_data
@@ -164,10 +158,6 @@ class CleaningReport {
     +display_report()
 }
 
-%% =========================
-%% SUPPORTING CLASSES
-%% =========================
-
 class StepRecord {
     -_step_name
     -_details
@@ -185,10 +175,6 @@ class DataValidationError {
     <<exception>>
 }
 
-%% =========================
-%% INTERFACE IMPLEMENTATION
-%% =========================
-
 IDataSet <|.. DataSet
 IMissingValueHandler <|.. MissingValueHandler
 ITextNormalizer <|.. TextNormalizer
@@ -197,26 +183,16 @@ ISchemaValidator <|.. SchemaValidator
 ICleaningReport <|.. CleaningReport
 ICleaningPipeline <|.. CleaningPipeline
 
-%% =========================
-%% INHERITANCE
-%% =========================
-
 TextNormalizer <|-- PunctuationTextNormalizer
 CleaningError <|-- DataValidationError
 
-%% =========================
-%% CLASS RELATIONSHIPS
-%% =========================
-
 CleaningPipeline --> DataSet : manages
 CleaningPipeline --> CleaningReport : uses
-
 CleaningPipeline ..> MissingValueHandler : executes steps
 CleaningPipeline ..> TextNormalizer : executes steps
 CleaningPipeline ..> DuplicateRemover : executes steps
 CleaningPipeline ..> SchemaValidator : executes steps
 
 TextNormalizerBatch --> ITextNormalizer : uses
-
 CleaningReport *-- StepRecord : contains
 ```
